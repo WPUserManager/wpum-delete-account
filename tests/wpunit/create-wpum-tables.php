@@ -12,14 +12,6 @@
 
 require_once dirname( __DIR__, 2 ) . '/vendor/lucatume/wp-browser/src/includes/functions.php';
 
-// The text domains loaded while WordPress boots, which no test can see once it has finished.
-$GLOBALS['wpumda_boot_text_domains'] = array();
-tests_add_filter( 'load_textdomain_mofile', function ( $mofile, $domain ) {
-	$GLOBALS['wpumda_boot_text_domains'][] = $domain;
-
-	return $mofile;
-}, 10, 2 );
-
 tests_add_filter( 'muplugins_loaded', function () {
 	global $wpdb;
 

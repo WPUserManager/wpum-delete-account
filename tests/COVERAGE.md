@@ -55,7 +55,7 @@ Not tested anywhere:
 | `release.json` deploys to EDD item 25531; its version check finds the version | ✅ | |
 | Requirements check passes | ✅ | |
 | The `.pot` file ships with the addon | ✅ | |
-| Text domain loads | ✅ | |
+| WordPress knows where the translations are | ✅ | |
 
 ## The account tab
 

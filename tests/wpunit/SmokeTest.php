@@ -67,11 +67,19 @@ class SmokeTest extends AddonTestCase {
 
 	/**
 	 * WPUM starts the addon inside its own plugins_loaded callback, so the addon loads its text
-	 * domain on init. WP User Manager 2.10.13 dropped load_plugin_textdomain() and leaves its
-	 * domain to WordPress's on-demand loading, so it is no longer a control here.
+	 * domain on init. Since WordPress 6.7, load_plugin_textdomain() only records the folder and the
+	 * file loads the first time one of the domain's strings is used, so what matters is that
+	 * WordPress knows the folder.
 	 */
-	public function test_the_text_domain_loads_while_wordpress_boots() {
-		$this->assertContains( 'wpum-delete-account', $GLOBALS['wpumda_boot_text_domains'] );
+	public function test_wordpress_knows_where_the_translations_are() {
+		global $wp_textdomain_registry;
+
+		$prop = new \ReflectionProperty( $wp_textdomain_registry, 'custom_paths' );
+		$prop->setAccessible( true );
+		$paths = $prop->getValue( $wp_textdomain_registry );
+
+		$this->assertArrayHasKey( 'wpum-delete-account', $paths );
+		$this->assertSame( untrailingslashit( WPUMDA_PLUGIN_DIR ) . '/languages', untrailingslashit( $paths['wpum-delete-account'] ) );
 	}
 
 	public function test_requirements_pass_on_the_test_site() {
