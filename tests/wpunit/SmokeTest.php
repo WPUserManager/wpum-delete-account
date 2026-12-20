@@ -66,14 +66,11 @@ class SmokeTest extends AddonTestCase {
 	}
 
 	/**
-	 * WPUM starts on plugins_loaded at priority 0 and the addon starts from inside that, so
-	 * its own plugins_loaded hook at priority 0 is added too late to run, and translations in
-	 * the addon's languages folder are never loaded. WPUM's own domain is the control.
-	 *
-	 * @group known-bug
+	 * WPUM starts the addon inside its own plugins_loaded callback, so the addon loads its text
+	 * domain on init. WP User Manager 2.10.13 dropped load_plugin_textdomain() and leaves its
+	 * domain to WordPress's on-demand loading, so it is no longer a control here.
 	 */
 	public function test_the_text_domain_loads_while_wordpress_boots() {
-		$this->assertContains( 'wp-user-manager', $GLOBALS['wpumda_boot_text_domains'] );
 		$this->assertContains( 'wpum-delete-account', $GLOBALS['wpumda_boot_text_domains'] );
 	}
 
