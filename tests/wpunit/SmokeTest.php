@@ -74,6 +74,9 @@ class SmokeTest extends AddonTestCase {
 	public function test_wordpress_knows_where_the_translations_are() {
 		global $wp_textdomain_registry;
 
+		// get_plugin_data() with translation on also registers the folder, so check the hook as well.
+		$this->assertSame( 0, has_action( 'init', array( WPUMDA(), 'load_textdomain' ) ) );
+
 		$prop = new \ReflectionProperty( $wp_textdomain_registry, 'custom_paths' );
 		$prop->setAccessible( true );
 		$paths = $prop->getValue( $wp_textdomain_registry );
