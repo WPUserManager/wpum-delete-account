@@ -1,0 +1,25 @@
+# Dependabot for npm.
+# - Security fixes are grouped into one PR.
+# - Minor and patch updates are grouped into one PR a week. CI (WPUnit and
+#   Playwright) checks it before merging.
+# - Major versions are left for a deliberate upgrade.
+# There's no target-branch on purpose: security updates always use the default
+# branch (develop), and setting target-branch would stop these options from
+# applying to them.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      npm-security:
+        applies-to: security-updates
+        patterns: ["*"]
+      npm-minor-patch:
+        applies-to: version-updates
+        patterns: ["*"]
+        update-types: [minor, patch]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
