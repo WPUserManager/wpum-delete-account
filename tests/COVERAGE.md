@@ -26,7 +26,6 @@ None of these lets anyone delete an account they shouldn't.
 | A mistyped password is printed back into the form's HTML as the field's value | `SecurityTest::test_a_wrong_password_is_not_printed_back_into_the_form` |
 | The tab and the form are added for everyone, so `[wpum_account]` outside WPUM's account page shows them to visitors. On the account page WPUM redirects visitors first | `AccountTabTest::test_visitors_never_see_the_tab_or_the_form` |
 | A visitor posting the form gets a PHP error, a fatal on PHP 8: the password is checked against `$user->data->user_pass` before `is_user_logged_in()`. Nothing is deleted | `SecurityTest::test_a_visitor_gets_the_wrong_password_error` |
-| The text domain never loads: the `plugins_loaded` hook at priority 0 is added while priority 0 is already running | `SmokeTest::test_the_text_domain_loads_while_wordpress_boots` |
 
 Behaviour that's pinned by a passing test but may not be what's wanted:
 
@@ -56,7 +55,7 @@ Not tested anywhere:
 | `release.json` deploys to EDD item 25531; its version check finds the version | ✅ | |
 | Requirements check passes | ✅ | |
 | The `.pot` file ships with the addon | ✅ | |
-| Text domain loads | 🐞 | |
+| WordPress knows where the translations are | ✅ | |
 
 ## The account tab
 

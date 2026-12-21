@@ -66,15 +66,20 @@ class SmokeTest extends AddonTestCase {
 	}
 
 	/**
-	 * WPUM starts on plugins_loaded at priority 0 and the addon starts from inside that, so
-	 * its own plugins_loaded hook at priority 0 is added too late to run, and translations in
-	 * the addon's languages folder are never loaded. WPUM's own domain is the control.
-	 *
-	 * @group known-bug
+	 * WPUM starts the addon inside its own plugins_loaded callback, so the addon loads its text
+	 * domain on init. Since WordPress 6.7, load_plugin_textdomain() only records the folder and the
+	 * file loads the first time one of the domain's strings is used, so what matters is that
+	 * WordPress knows the folder.
 	 */
-	public function test_the_text_domain_loads_while_wordpress_boots() {
-		$this->assertContains( 'wp-user-manager', $GLOBALS['wpumda_boot_text_domains'] );
-		$this->assertContains( 'wpum-delete-account', $GLOBALS['wpumda_boot_text_domains'] );
+	public function test_wordpress_knows_where_the_translations_are() {
+		global $wp_textdomain_registry;
+
+		$prop = new \ReflectionProperty( $wp_textdomain_registry, 'custom_paths' );
+		$prop->setAccessible( true );
+		$paths = $prop->getValue( $wp_textdomain_registry );
+
+		$this->assertArrayHasKey( 'wpum-delete-account', $paths );
+		$this->assertSame( untrailingslashit( WPUMDA_PLUGIN_DIR ) . '/languages', untrailingslashit( $paths['wpum-delete-account'] ) );
 	}
 
 	public function test_requirements_pass_on_the_test_site() {
